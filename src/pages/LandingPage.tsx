@@ -48,12 +48,12 @@ function LandingPage() {
                 {/* <Features /> */}
                 {/* <UseCases /> */}
                 <ValueProposition />
+                <FinalCTA onStartTrial={handleStartTrial} />
                 <Testimonial />
                 {/* <CTAMid onStartTrial={handleStartTrial} /> */}
                 {/* <PricingPreview /> */}
                 {/* <Support /> */}
                 <FAQ />
-                <FinalCTA onStartTrial={handleStartTrial} />
             </main>
 
             {/* Footer */}

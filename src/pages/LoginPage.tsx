@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import salepilotLogo from '../assets/salepilot.png';
+import { doSignInWithGoogle, doSignInWithEmailAndPassword } from '../firebase/auth';
+import { useAuth } from '../contexts/authContext';
 
 const LoginPage: React.FC = () => {
+    const { userLoggedIn } = useAuth();
+    const navigate = useNavigate();
     const location = useLocation();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -13,6 +17,13 @@ const LoginPage: React.FC = () => {
     // Refs for focus management
     const emailRef = React.useRef<HTMLInputElement>(null);
     const passwordRef = React.useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        // Redirect if already logged in
+        if (userLoggedIn) {
+            navigate('/dashboard'); // Or wherever you want to send them
+        }
+    }, [userLoggedIn, navigate]);
 
     useEffect(() => {
         // Pre-fill email if passed from previous page
@@ -29,39 +40,32 @@ const LoginPage: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
-
-        if (!email || !password) {
-            setError('Please fill in all fields');
-            return;
-        }
-
         setIsLoading(true);
 
         try {
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            console.log('Login successful:', { email });
-            // Here you would typically redirect the user
-            alert('Login successful! (Redirecting...)');
-        } catch (err) {
-            setError('Failed to log in. Please check your credentials.');
-        } finally {
+            await doSignInWithEmailAndPassword(email, password);
+            // Navigation handled by auth state change or explicit redirect
+            // alert('Login successful!'); 
+        } catch (err: any) {
+            console.error(err);
+            setError(err.message || 'Failed to log in. Please check your credentials.');
             setIsLoading(false);
         }
     };
 
+    const handleGoogleLogin = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (isLoading) return;
 
-
-    const handleGoogleLogin = async () => {
         setIsLoading(true);
+        setError('');
+
         try {
-            // Simulate Google Login
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            console.log('Google Login successful');
-            alert('Google Login successful! (Redirecting...)');
-        } catch (err) {
+            await doSignInWithGoogle();
+            // Navigation handled by auth state change
+        } catch (err: any) {
+            console.error(err);
             setError('Failed to login with Google.');
-        } finally {
             setIsLoading(false);
         }
     };
