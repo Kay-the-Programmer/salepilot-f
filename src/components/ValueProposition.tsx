@@ -16,15 +16,15 @@ const ValueProposition: React.FC = () => {
     },
     {
       icon: '🎯',
-      title: 'Built-In Marketing Tools',
-      description: 'Create promotions and campaigns using your best-selling products. Reach more customers with smart tools.',
-      stat: '30% more sales'
+      title: 'Know your business daily',
+      description: 'Get real-time insights into your daily performance. Know your business daily.',
+      stat: 'Daily insights'
     },
     {
       icon: '🔒',
-      title: 'Reliable & Secure',
-      description: 'Your data is stored locally and backed up securely when online. Never lose important business information.',
-      stat: 'Zero data loss'
+      title: 'Sale Fast',
+      description: 'Easy way to sell your products.',
+      stat: 'Barcode scanning'
     }
   ];
 
@@ -49,10 +49,6 @@ const ValueProposition: React.FC = () => {
               }`}
             >
               <div className="relative h-full bg-gradient-to-br from-white/10 to-transparent rounded-2xl p-8 border border-white/10 hover:border-white/20 hover:from-white/20 transition-all duration-300">
-                <div className="text-4xl mb-6 transform group-hover:scale-110 transition-transform duration-300">
-                  {card.icon}
-                </div>
-                
                 <div className="mb-4">
                   <div className="inline-block px-3 py-1 bg-white/10 rounded-full text-xs font-medium mb-3">
                     {card.stat}
@@ -63,21 +59,6 @@ const ValueProposition: React.FC = () => {
                   <p className="text-gray-300 leading-relaxed">
                     {card.description}
                   </p>
-                </div>
-
-                {/* Use Case Examples */}
-                <div className="mt-6 pt-6 border-t border-white/10">
-                  <p className="text-sm font-medium mb-2">Perfect for:</p>
-                  <div className="flex flex-wrap gap-2">
-                    {getUseCases(index).map((useCase, i) => (
-                      <span 
-                        key={i}
-                        className="px-2 py-1 bg-white/5 rounded text-xs hover:bg-white/10 transition-colors"
-                      >
-                        {useCase}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>
@@ -102,7 +83,7 @@ const ValueProposition: React.FC = () => {
                   <svg className="w-4 h-4 text-red-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
                   </svg>
-                  Needs constant internet
+                  Needs laptop.
                 </li>
               </ul>
             </div>
@@ -117,13 +98,13 @@ const ValueProposition: React.FC = () => {
               <div className="text-2xl font-bold mb-2">SalePilot</div>
               <ul className="space-y-2 text-sm text-gray-300">
                 <li className="flex items-center justify-end">
-                  <span className="mr-2">Use your smartphone</span>
+                  <span className="mr-2">Zero setup cost</span>
                   <svg className="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                 </li>
                 <li className="flex items-center justify-end">
-                  <span className="mr-2">Works offline-first</span>
+                  <span className="mr-2">Use your smartphone</span>
                   <svg className="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>

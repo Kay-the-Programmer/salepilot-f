@@ -22,12 +22,12 @@ function LandingPage() {
     };
 
     const handleStartFree = () => {
-        navigate('/login');
+        navigate('/register');
     };
 
     const handleStartTrial = (email: string) => {
-        // Navigate to login with captured email state
-        navigate('/login', { state: { email } });
+        // Navigate to register with captured email state
+        navigate('/register', { state: { email } });
     };
 
     return (
@@ -45,11 +45,11 @@ function LandingPage() {
                 <SocialProof />
                 {/* <ProductPreview /> */}
                 {/* <HowItWorks /> */}
-                <Features />
+                {/* <Features /> */}
                 {/* <UseCases /> */}
                 <ValueProposition />
                 <Testimonial />
-                <CTAMid onStartTrial={handleStartTrial} />
+                {/* <CTAMid onStartTrial={handleStartTrial} /> */}
                 {/* <PricingPreview /> */}
                 {/* <Support /> */}
                 <FAQ />
